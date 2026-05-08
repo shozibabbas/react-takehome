@@ -8,13 +8,15 @@ import {
   TooltipTrigger,
 } from "@/components/base/tooltip";
 import { TDFlight, TDItinerary } from "@/lib/detailed-itn.types";
+import { memo } from "react";
 
 type Props = {
   itn: TDItinerary;
 };
 
-export default function ItineraryCardDesktop({ itn }: Props) {
+const c = memo(function ItineraryCardDesktop({ itn }: Props) {
   const showCheckbox = itn.flights.length > 1;
+  console.log(itn.id);
   return (
     <div className="squircle-3xl shadow-(--shadow-elevation-itinerary-card-desktop) bg-background-bg-base relative flex divide-x overflow-clip">
       <div className="grow divide-y">
@@ -29,7 +31,9 @@ export default function ItineraryCardDesktop({ itn }: Props) {
       </div>
     </div>
   );
-}
+})
+
+export default c;
 
 type FlightProps = {
   f: TDFlight;

@@ -4,11 +4,11 @@ import {
   formatPrice,
 } from "@/lib/utils";
 import { differenceInCalendarDays } from "date-fns";
-import { CSSProperties } from "react";
+import { CSSProperties, memo } from "react";
 import AirlineImage from "@/components/airline-image";
 import { TDFlight, TDItinerary } from "@/lib/detailed-itn.types";
 
-export default function ItnCardMobile({ itn }: { itn: TDItinerary }) {
+const c = memo(function ItnCardMobile({ itn }: { itn: TDItinerary }) {
   return (
     <div className="squircle-3xl shadow-(--shadow-v2-border-card) divide-y overflow-clip">
       <div className="bg-background-bg-base gap-3.75 flex flex-col p-4 pr-6">
@@ -26,7 +26,9 @@ export default function ItnCardMobile({ itn }: { itn: TDItinerary }) {
       </div>
     </div>
   );
-}
+})
+
+export default c;
 
 type FlightMobileProps = {
   f: TDFlight;
