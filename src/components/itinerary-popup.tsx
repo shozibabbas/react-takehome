@@ -1,20 +1,62 @@
+"use client";
+
 import React from "react";
+import { useMediaQuery } from "@base-ui/react/unstable-use-media-query";
 import {
+  Dialog,
   DialogClose,
+  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/base/dialog";
-import { formatPrice } from "@/lib/utils";
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/base/drawer";
+import {
+  formatPrice,
+} from "@/lib/utils";
 import { TDItinerary } from "@/lib/detailed-itn.types";
 import ItineraryDetails from "./itinerary-details";
 
 type Props = {
   itn: TDItinerary;
+  trigger: React.ReactElement;
+};
+
+export default function ItineraryPopup({ itn, trigger }: Props) {
+  const isDesktop = useMediaQuery("(min-width: 1024px)", {});
+
+  if (isDesktop) {
+    return (
+      <Dialog>
+        <DialogTrigger nativeButton={false} render={trigger} />
+        <DialogContent className="lg:max-w-200 xl:max-w-220 bg-background-bg-subtle-low flex h-[80vh] flex-col overflow-clip">
+          <ItineraryPopupBody itn={itn} isDesktop />
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
+  return (
+    <Drawer>
+      <DrawerTrigger nativeButton={false} render={trigger} />
+      <DrawerContent
+        showHandle
+        className="h-screen"
+        contentClassName="flex min-h-full flex-col"
+      >
+        <ItineraryPopupBody itn={itn} isDesktop={false} />
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+type ItineraryPopupBodyProps = {
+  itn: TDItinerary;
   isDesktop: boolean;
 };
 
-export default function ItineraryPopup({ itn, isDesktop }: Props) {
+function ItineraryPopupBody({ itn, isDesktop }: ItineraryPopupBodyProps) {
   return (
     <React.Fragment>
       {isDesktop && (
